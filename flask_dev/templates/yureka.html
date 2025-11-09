@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopifyBar</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../static/style.css">
+  <link rel="shortcut icon" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAIMA4QMBIgACEQEDEQH/xAAcAAEAAgMBAQEAAAAAAAAAAAAABgcBBAUCAwj/xAA6EAABAwMDAQYEBAQFBQAAAAABAAIDBAURBhIhMQcTQVFhgRQicZEjMqGxFVKCwTNyktHwCBYnQrL/xAAaAQEAAwEBAQAAAAAAAAAAAAAAAQIDBAUG/8QAJhEBAAICAQQBAwUAAAAAAAAAAAECAxEEEiExQVETImEFgZGh0f/aAAwDAQACEQMRAD8Ao1ERAREQEREBERBlZAyvpDDJM/ZDG6R+DwwZ919aGSOGugkqI+8ijla6SPH5mg8j7KdI2+GOOnsvP1Uz7QrjbaySiZQQgSsiD3vEez5XtDmt+3Puol8NMYe+7mTus7d+Plz5Z8/RTasRMwpiyddItMa36a6LJHKwqtBERAREQEREBERAREQEREBERAREQEREBERAREQegpBeaa1usNuqrZBI2bJjqnOzjftBH3ycY8Ao8u/pd8FR8ZbqprjFUwlzS0ZcyRmXNcPXG4Y9VaPhS/qfh9+z+pfT6mpxHtAla9js/wAuMk/p+64U/efFSiT/ABd53DHjnkfddSEU1qjqJ4a6GpqZIzHB3Id8odw5xyBj5cjHXlfYz211xN3knBkLu+NH3bsul69fy7N3PXOOMJ60rrV5tHuGdZxxsr6fuR8jYWw59YyYz/8AC+/xdQOzww7h3Zr+72Y527d37rnx1UNwo3U1xqO7lbK6aOocHOGXfma7GTyQDwD4+fGx/EaNwdbDI8W8QiNsxZz3gfu7wt64ySMdcHzU78z8q9P2xGvEudp+nZVXmjilj7yJ0re8HQbc859spfpaCa61ElrgMNGSO7Yeo4GT7kHjwXTpBR22y3GeKoZVVcjBTskYxwYwPJ3AbgCTtDs8cZHXJxGzkqJ7RpeO9pl5REVWgiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgL215aQWkgjoQV4RB0bRQvuVxipWu294fmdjOGjlx9hlWRLoK2Ooe6ZGWTbcd4HOLgfPrtP2GfRcbsvtoklqLg9pwzbGw+Z/Mf2b91MtU3P+FWOoqW8TEbIRnnc7of3Psu3Bir9Ob2h4fO5eWeTXDhlSczDHI5jz8zSQR1C6dm07cry7FFATHnDpH8Mafr5+gyVJdJaHfVhtbeWFtOeY4M4dJ6nyH6/TxnFwuNtsFC107o4ImNxFDGBl3oB/wA9lTHx9979ob8n9S6LfTwx1W/pT17s9ZZKkU9awNLhlpactcPRctSPV+oRqCtjkjh7qOFuGtPLifElRxc94iLT0+HoYZvOOJvH3e2ERFVqIiICL1jxwDjqvKAiL1j6IPKIiAiIgIiICIiAiIgIiICIiDKLOOq3bRROuNypqRnWWQN+gPX+6mI3OkWmKxMz6W9oyhFBpyijIxJIDK8+ruf2x9lt1dsjrq+OesAkhp8mOHHG89XHzxwAPfx43wA1oa38oGAB5KvNY6zqmT1FtoGSU3dkxySv4fx/L5fX14wvUvNcWONw+QwUzcrkWtTtv3+JdvVWsKazbqek2z13Qtz8sf8AmPn6ft41ZcK+quNU+prZnzSu6ud5eXotcuySTkn1XjxXn5c1sk930vF4ePjV1Xz8mT5rC7ml9L3TVNx+Cs9P3jhjvJXcRxDze7wHB9T4AqzpewOeOj3tvokqNudjaT5c+WS8H3x7LJ1qVRTy99lWorNY5bvP8LLTxN3Ssie/vGN8y1zRx4rj2rROoLvbf4jQW50lNyWEva0yYOPlBOT5DzPAyUEbW5Q22uuB20FDU1RHXuInP/YL7WiyXO91BgtNBPVvbyRBGXbR5uPh74V6aC15dKi+UekHaYhtr6dmKnDnN7trW5yI8cZ48T+bPKDudm2gqCw2eGSto4Za+Vn40ksbXnd4gE9AOgA6gZ8eInbey6yao1Nf7gBNS2VlSYKKOkwwPkaMSuGQRtD84x5HwHNja91I3SWlau5sEffNxHSxuHD5HflHUZ8XYz0BVaWDtrqI7TPNfrNIX7yIJqGLbD0GGu3Hg5zzk/TzCJWLQf8A5Y/7ZqC2opaOfvZnY4dC0bxn6gtBHmVYnb5S2Sk0dAHUdPHXGZrKIxRhpaB+bGB+XHh0yQvXYfQz3CW9axuDNtRdKl7Ys87WZ3OwT4biB/Qo92wWnUmsNUOFntNTUW+2R9wyQYDXyHl5bkjPg04zy1BSyLarqOooKqSlrYJKeeI4fHK0tc0+oWqgIiICIiAiIgIiICIiAiIgypp2YUPxF7kqiPlpYiRn+Y8D9NyhatPstpRHZqmqIw+Wbbn0aB/clbceu8kOH9RydHGt+e38pFWXaCku1Dbn47yq3c5/LgHH3PCh3abZOYrvTt64jmwPTg/2+yjuprw+r1PLXU78CCUNgOemw8fqM+6tOkmpNQWRj3tDqaqixJGOceYz4EHP7rr6oz9VJ/Z5P0rcCceWPE9rKLK3bPbai8XSkttE3dUVMrY2A9Mk+PkB1yuvqDSFxtMsjmxPnphy2aNufl83AdP2Uz/6ebM2t1RWXSVoIt8ADPMSSZAP+lr/ALrgtWazq0PoceWmSvVWdrq05ZLXozTraOmdHBTU7DJPUSfLvdj5pHk/8Ax4BaOi9d0Gsa+6wWyKYQ0LmBsz+kwdu5A8Pynr6fRRXt0rq6spLbpS008s1Vcpd7mRjO5jTwPpuwc9AGqV9nFmoNP6f/hNC9k09LJsrpWjh1RgOdzgZA3BvoAB1BVV3J7Zb5JRWKCxUODXXyUUrB1xGSA449chv9XoplDbYaOzx26ka2OGGERx8cANGBn2HKrGCGXVHbvPJUAmjsEI7tp5G7HHvve4/wBI8ludt+tP4HaDZLfLi4VzPmLD80MPQn6u5A9MnwCCV6DpLHRadaNPhhoWyPHxWQTUuYS10jneOXNPPTGMcYUb7Ko33u86g1pOCRcKg09CXNOWwM/3w0fVhVc6X7S6a19nNfpqphnFV3E8dJPEAR+Jk/NkggguPQH/AHuKd0WguzYlgbuttCAOOHzHp93u/VBB9WVI172q27TMQdLarU4yVob0c4cu3eg+VnoS7zU67RpYqbRtTRxwxP8AjW/AwQYA3PkBbG1o8w4tPoAfJQv/AKdKVklqvN3mcZKuoqxE97zl2Gt3Z9y8/Zb1bJJqPtwpaFznOorDS/EOiP5TKWgh31/EZ/pQTy022DT9go7ZCPwKaERueOM4blzjjxPJ+pXMstwv90v9ZJNQ/A6fiYPhjPHtnqX+Li08tb14IB6eoHYgu9FV1dfR0czJ6u3longacFpc3c0e/wC4x4L8/do3ajfbxPVWiCJ9oo2OMU0Ofxn46h7vAeg9yQg4fa1eaa966uNTQFroGFsLXtP+Jtbgu++fYBQxZyfNYQEREBERAREQEREBERAREQegM4U3s+qoLZo+Sjh3iv3PbGMcYP8A7Z9OfdQcdeFnJ9Vat5r4Z5cNMsRF/U7PqpTo3VDrFN3FSHvopTl4HVh/mCi3in3St5rO4MuKmWk0vHaV4jUlk+HM4uVNsxk/iDdj/L19sZUb7Ou0G36X1LdZJ6eRtsuTwT3YBMRaTtOP6jkD9VWZJ8Fgk+a0y5pya25uJwacXfTMzte+s+2a3RUk8WkI5X1tQ0NdWSx7Wx9eQDyXD1AA464wuT2R9pdssFrqbZqGSZodM6oZUhpkyXY3NdjJznkH1OcY5p3xWFi7VpaE7Sbdpu+6iuFbRVMzbrP30Rj27m4c8gOBPA+fwJ6eKg2q77U6kv8AV3arGx9Q/LWZyGNHDWj6AD91x8lMnzQMlXZrbtOsep+ziooC+aK8TiLdT90drXNe1zvm6bflPr6Kk19qWCWqnZDCwvke7DWjxKJiJmdQn3ZHruDR1xqoLkJHW6sA3uZ8xie3OHY8jnBx5DyUkpO0mw23VmsL9T9/NJWwwNt26M/OWsw4O/lbuDfb7KsqzTV1oqaWoqKbEUXDyHg49eD0WrNa54bZT3B+zuJyQzB54JHI9lETE+GlsOSszE11/jo6b1hdtPahfeqafvaiZznVLZCcVAcckO+p5z4KV9oOs9IastpqYrJWU2oDtHf5aGcYyHEH5+OBloPToo3SaEvlXajcIIInMDd/d94N5H08/TOfRRcgg8pFomZiJ7sImJ8PKIilYREQEREBERAREQEREBERAWVhEGVhEQZyfNYREBERAREQZX3pKmSkqY54TtfG7c0r4IiYnST3nVMlfQimji7vePxCTn2HotGpvIntENF8MwSNOHyAdWjGCB4E+J8cepzxk+qrFKx4a5s+TLbqvKwKXtDdTWhkAgeKtgAbI0gDHqevsoC5252V5yfNFbtvcOamOtPDCIiLiIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiIP/2Q==" type="image/x-icon">
+</head>
+<body>
+
+  <!-- Header Start -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark py-3 position-sticky top-0 ">
+    <div class="container">
+      <a class="navbar-brand fw-bold fs-4" href="#">
+      <img style="width:50px;" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOUZlzamUabFUTLVG4gF3ZxHo9JKNRWw265Q&s" alt="">
+    Shopify<span style="color: red;">Bar</span>
+    </a>
+
+      <!-- Mobile Menu Button -->
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasMenu" aria-controls="offcanvasMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Desktop Menu -->
+      <ul class="navbar-nav ms-auto d-none d-lg-flex align-items-center">
+        <li class="nav-item"><a class="nav-link" href="#">Store</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Mac</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">iPad</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">iPhone</a></li>
+        <li class="nav-item"><a class="nav-link" href="/select">Pannel</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">AirPods</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">TV & Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="/logout">Logout</a></li>
+        <li class="nav-item"><a class="nav-link" href="/login_user">Login</a></li>
+        <li class="nav-item"><a class="nav-link" href="/add">Create User</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Offcanvas Menu for Mobile -->
+  <div class="offcanvas offcanvas-start text-white" tabindex="-1" id="offcanvasMenu">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title fw-bold">Apple</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body mx-auto">
+      <ul class="navbar-nav menu">
+        <li class="nav-item"><a class="nav-link text-white active" href="#">Store</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="#">Mac</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="#">iPad</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="#">iPhone</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="#">Watch</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="#">AirPods</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="#">TV & Home</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="#">Entertainment</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="#">Accessories</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="#">Support</a></li>
+      </ul>
+    </div>
+  </div>
+  <!-- Header End -->
+
+  <!-- Main Content -->
+  <main class="container-fluid lion">
+        <div class="pre  row align-items-center justify-content-around ">
+         <div class="col-lg-6">
+          <div class="box mx-md-auto px-5">
+            <h2 class="title"> Welcome <span style="color:red;">
+           {% if(session) %}
+           {{ session  }}
+           {% else  %}
+             Website
+             {% endif %}
+          </span> for 
+                <br>
+                free</h2>
+            <p class="para mt-3">
+                More than a website builder, 
+                <span>Shopify </span> helps you sell products, lower costs, and save time. Start free, then get 3 months for <span>₹20/month</span>.
+            </p>
+          </div>
+         </div>
+         <div class="col-lg-6">
+          <img class="shade" style="overflow: hidden; width:100%; height:auto;" src="https://cdn.shopify.com/b/shopify-brochure2-assets/ae3bb5026b18f6e9246facb6adaba75e.png?originalWidth=1680&originalHeight=1260" alt="">
+         </div>
+        </div>
+ <div class="data container mt-5">
+  <h2 class="text">Powering millions of businesses worldwide</h2>
+ </div>
+
+  <section class="shadow-lg none-port mt-5">
+    <div class="container p-3">
+        <h2 class="text-white pt-5 faith">Smarter selling starts here</h2>
+     <div class="continer mt-5">
+      <div class="row gy-5">
+       <div class="col-lg-4 col-12 col-md-6 ">
+        <div class="card bg-dark rounded">
+            <img class="img-card-top" src="https://cdn.shopify.com/b/shopify-brochure2-assets/4f40535cf7d14b8acf660db59210cf5e.png?originalWidth=640&originalHeight=380" alt="">
+        <div class="card-body">
+            <h2 class="card-title text-white">World's best checkout</h2>
+           <p class="card-text text-white">
+            Fast, flexible, and converts 15% better than other platforms, on average.
+           </p>
+        </div>
+        </div>
+       </div>
+     <div class="col-lg-4 col-12 col-md-6 ">
+        <div class="card goal rounded bg-dark ">
+            <img class="img-card-top" src="https://cdn.shopify.com/b/shopify-brochure2-assets/528da6ade6449e40e8d6d06426934b7d.png" alt="">
+        <div class="card-body">
+            <h2 class="card-title text-white">World's best checkout</h2>
+           <p class="card-text text-white">
+            Fast, flexible, and converts 15% better than other platforms, on average.
+           </p>
+        </div>
+        </div>
+       </div>
+       <div class="col-lg-4 col-12 col-md-6 ">
+        <div class="card bg-dark rounded">
+            <img class="img-card-top" src="https://cdn.shopify.com/b/shopify-brochure2-assets/8f6a2d3265162c013e9b54753b2a3f0d.png?originalWidth=1280&originalHeight=760" alt="">
+        <div class="card-body">
+            <h2 class="card-title text-white">World's best checkout</h2>
+           <p class="card-text text-white">
+            Fast, flexible, and converts 15% better than other platforms, on average.
+           </p>
+        </div>
+        </div>
+       </div>
+
+      </div>
+
+      <div class=" col-lg-10 col-12 mt-3 text-white p-2" style="font-size:19px !important;">
+       <blockquote>
+        "Every Shopify plan comes with unlimited storage...and <br>products, which means Shopify scales beautifully as your business grows."
+    </blockquote>
+     <h3 class="text-white">Forbes</h3>
+     <p class="paragraph">
+        <strong>Janette Novak</strong>
+        <span> — Advisor</span>
+     </p>
+     </div>
+
+     </div>   
+    </div> 
+</section>
+  
+<section class="container-fluid dolphin p-5">
+ <div class="container d-sm-flex align-items-sm-center flex-column gap-2">
+    <h2 class="shoping-text text-center">Join millions growing with Shopify</h2>
+    <form class="mx-auto d-flex align-items-center">
+  <div class=" mb-3  fade-in rounded d-lg-flex flex-lg-column align-lg-items-center">
+    <input class="rounded-2xl borde shadow-lg"   placeholder="Email address" type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+<button type="submit" class=" btn">Start free Trial</button>
+ <p class="text-center mt-4">
+    You agree to receive Shopify marketing emails.
+ </p>
+</div>
+
+</form>
+ </div>
+</section>
+
+
+<section class="container-fluid p-5" style="background-color:black;">
+    <section class="container mt-5" >
+<h2 class="global text-white">
+    The global platform <br>for commerce
+</h2>
+<div class="row gy-5 gx-3 mt-5">
+    <div class="col-lg-6 col-12">
+       <div class="card shadow-lg" style="background-color:#eee; border-radius:25px !important;">
+        <div class="card-body">
+            <h2 class="card-title my-text">$1.1+ trillion</h2>
+            <p class="card-text">Total sales through Shopify worldwide.</p>
+        </div>
+       </div>
+    </div>
+    <div class="col-lg-6 col-12">
+       <div class="card shadow-lg" style="background-color:#eee; border-radius:25px !important;">
+        <div class="card-body">
+            <h2 class="card-title my-text">175+ countries</h2>
+            <p class="card-text">With businesses powered by Shopify.</p>
+        </div>
+       </div>
+    </div>
+</div>
+</section>
+</section>
+
+
+<section class="p-5 container-fluid"  style="background-color: black;">
+<h1 class="text-white" style="text-align: start; font-size:45px; font-weight: 300; ">Build with help by your side</h1>
+<div class="row mt-5 gy-5">
+    <div class="col-lg-3 col-md-6 col-12">
+      <div class="card shadow-lg" style="border-radius:30px;">
+        <div class="card-body">
+           <i style="font-size:40px;" class="fa-solid fa-headphones"></i>
+            <h2 class="customer-support mt-2 ">24/7 support</h2>
+        <p class="write-text mt-3">
+            Our support staff and virtual help assistant are here to help.
+        </p>
+        
+        </div>
+      </div>
+    </div>
+        <div class="col-lg-3 col-md-6 col-12">
+      <div class="card shadow-lg" style="border-radius:30px;">
+        <div class="card-body">
+                      <i style="font-size:40px;" class="fab fa-app-store"></i>
+            <h2 class="customer-support mt-2 ">16K+ apps</h2>
+        <p class="write-text mt-3">
+        For whatever extra functionality your business might need.
+        </p>
+        
+        </div>
+      </div>
+    </div>
+        <div class="col-lg-3 col-md-6 col-12">
+      <div class="card shadow-lg" style="border-radius:30px;">
+        <div class="card-body">
+           <i style="font-size:40px;" class="fas fa-tools"></i>
+            <h2 class="customer-support mt-2 ">Online courses</h2>
+        <p class="write-text mt-3">
+        Lessons and tips from experts to help you succeed.
+        </p>
+        
+        </div>
+      </div>
+    </div>
+        <div class="col-lg-3 col-md-6 col-12">
+      <div class="card shadow-lg" style="border-radius:30px;">
+        <div class="card-body">
+           <i style="font-size:40px;" class="fa-solid fa-person"></i>
+            <h2 class="customer-support mt-2 ">Shopify Partners</h2>
+        <p class="write-text mt-3">
+        Do more with commerce's largest network of partners.  
+        </p>
+        
+        </div>
+      </div>
+    </div>
+
+</div>
+</section>
+
+
+
+  </main>
+
+  <!-- Footer -->
+  <footer >
+   
+</footer>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../static/index.js">
+  </script>
+</body>
+</html>

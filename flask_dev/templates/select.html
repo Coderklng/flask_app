@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- Custom CSS -->
+</head>
+<body>
+    <hr>
+    <h2 class="text-center">Welcome My Admin Pannel </h2>
+    <hr>
+    <div class="container card shadow-lg p-2 text-white" >
+    <div class="card-body">
+        <h2 class="card-title text-dark text-center">Database Table</h2>
+            <table class="table  table-hover mt-4">
+  <thead class="bg-dark text-white">
+    <tr>
+      <th scope="col">Name</th>
+      <th scope="col">Email</th>
+      <th scope="col">Password</th>
+      <th scope="col">City</th>
+      <th scope="col">Operation</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for n in column %}
+     <tr >
+        <td class="bg-dark text-white">{{ n[1] }}</td>
+        <td class="bg-dark text-white">{{ n[2] }}</td>
+        <td class="bg-dark text-white ">{{ n[3] }}</td>
+        <td class="bg-dark text-white "> {{  n[4] }}</td>
+        <td  class="bg-dark d-flex gap-2">
+            <a class="btn btn-success text-decoration-none text-white" href="/update?id={{n[0]}}">Update</a>
+            <a onclick="showAlertBox()" class="btn btn-danger text-decoration-none text-white" href="/delete?id={{n[0]}}">Delete</a>
+        </td>
+     </tr>
+    {% endfor %}
+  </tbody>
+</table>
+    </div>
+    </div>
+<script>
+function showAlertBox(){
+  alert("Your Data is Deleted Succesfully");
+}
+</script>
+</body>
+</html>

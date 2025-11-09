@@ -1,0 +1,52 @@
+.bg{
+background-color:black;
+}
+.nav-bg{
+    background-color:black !important;
+}
+ .menu{
+    background-color: black !important;
+ }
+ 
+.scroll{
+   transform:translateY(20px); 
+}
+
+@media only screen and (min-width:200px) and (max-width:500px){
+ .logo h3{
+   font-size:22px;
+ }
+
+ .tree{
+    background-color: red;
+ }
+ .tree{
+    display: none;
+ }
+
+}
+
+@media only screen and (min-width:500px) and (max-width:800px) {
+  
+}
+
+.logo h3{
+    text-shadow:1px 2px 3px red;
+}
+
+.tree li a{
+ color: #fff !important;
+ align-items: center;
+ display: flex;
+}
+
+.high{
+    position: relative;
+}
+
+
+
+@media only screen and (min-width:700px) and (max-width:1700px){
+   
+}
+

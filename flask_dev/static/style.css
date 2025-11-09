@@ -1,0 +1,283 @@
+/* mobile screen view  */
+
+@media only screen and (min-width:200px) and (max-width:500px){
+.menu li .active, a:hover{
+ color:red !important;
+}
+
+.none-port{
+    padding:0px;
+}
+
+.para{
+    font-weight:bolder;
+}
+
+.data h2{
+    font-size:30px;
+    font-weight:200;
+}
+
+.box .title{
+    text-shadow:0px 1px 20px red;
+    text-align: center;
+}
+
+.title br{
+    display: none;
+}
+
+.para{
+    margin-top:5px;
+}
+
+.lion{
+    padding: 0px 0px;
+}
+
+.none-port{
+    background-color:black;
+    padding: 0px 0px;
+    border-top-left-radius:0px;
+    border-top-right-radius:0px;
+}
+
+.faith{
+ font-size:25px;
+}
+
+input{
+    width:100% !important;
+    padding:5px !important;
+   display: block !important;
+}
+
+.fade-in{
+    display: flex;
+    flex-direction: column;
+    gap:10px;
+}
+
+.shoping-text{
+    margin-bottom:15px;
+    font-weight:200;
+    font-size:20px !important;
+}
+
+.my-text{
+    font-size:12px !important;
+}
+
+}
+
+
+.card{
+    transition:all 0.5s linear;
+}
+.card:hover{
+    transform:scale(0.7);
+}
+/* 
+desktop ,tablet view */
+@media only screen and (min-width:510px) and (max-width:999px){
+
+.box{
+padding-left:40px;
+}
+
+.pre{
+    display: grid;
+    align-items: center;
+    place-items:center;
+}
+
+
+}
+
+.faith{
+    font-size:37px !important;
+}
+
+
+.text{
+    font-size:30px;
+    font-weight: 200;
+}
+.navbar{
+    z-index:200;
+    background-color:black !important;
+}
+
+.offcanvas{
+    background-color:black !important;
+}
+/* Scrollbar ka pura area */
+::-webkit-scrollbar{
+    width:10px;
+    height:10px;
+}
+
+::-webkit-scrollbar-track{
+    background-color: blue;
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb{
+    background-color:#111;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background-color: black;
+}
+.height{
+    height:100vh;
+}
+
+.navbar li a{
+    color:white !important;
+}
+
+.navbar li a:hover{
+    color:grey !important;
+}
+.box h2{
+    font-size:37px;
+}
+
+.pre{ 
+    padding:20px;
+    position:relative !important;
+}
+
+.pre::before{
+    content:"";
+    position: absolute;
+    background-size:cover;
+    width:100%;
+    left: 0;
+    top:0;
+    opacity:3;
+    background-position:center;
+    background-image:url('https://images.pexels.com/photos/6138075/pexels-photo-6138075.jpeg');
+        right:0;
+    bottom: 0;
+    z-index:-99;
+}
+
+.box{
+    color:#fff;
+}
+
+.box h2{
+    font-weight:bolder;
+    text-transform:capitalize;
+}
+
+.box p{
+    width:320px;
+    height:120px;
+    overflow:hidden;
+    animation:animate 2s ease infinite alternate;    
+    font-weight:300;
+    color:white;
+}
+
+.box p{
+    transition:all 5s linear;
+}
+
+.para span{
+    color:red;
+}
+
+@keyframes animate {
+    0%{
+     width:0;
+    }100%{
+     width:300px;
+    }
+}
+
+.text{
+    font-weight:200;
+    font-family:'Times New Roman', Times, serif;
+}
+
+
+.none-port{
+    background-color:black;
+    border-top-left-radius:20px;
+    border-top-right-radius:20px;
+}
+.rounded{
+    border-radius:25px !important;
+}
+
+
+
+.card{
+    opacity:0;
+    transform:translateY(220px);
+    transition:all 0.5s linear infinite;
+    padding:12px !important;
+}
+
+.show{
+    opacity:1;
+    transform: translateY(0px);
+}
+
+.card-body h2{
+    font-size:25px;
+}
+.dolphin{
+    background-color: #111;
+    color:#fff;
+}
+
+input{
+    width: 100%;
+    padding:10px;
+    outline: none;
+    padding:10px;
+    border:1px solid #111;
+     border-radius:30px;
+}
+
+
+.fade-in{
+    width: 400px !important;
+    border-radius:30px;
+}
+
+.btn{
+    background-color: black;
+    color:#fff;
+    padding:10px;
+    border-radius:35px;
+    width:100%;
+    margin-top:15px;
+}
+
+.btn:hover{
+    background-color:#333;
+    color:#fff;
+}
+
+input{
+    display: none   ;
+    width:100%;
+    border-radius:20px;
+    padding:0px;
+}
+.global{
+    font-size:40px;
+    font-weight:350;
+}
+
+.my-text{
+    font-size:36px !important;
+}
+.scrollO{
+   transform:translateY(50px); 
+}

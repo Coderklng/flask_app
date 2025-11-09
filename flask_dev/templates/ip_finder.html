@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IP Address Finder</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- Leaflet Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <style>
+    body {
+      background-color: #111 !important;
+      color: white;
+    }
+    #map {
+      height: 400px;
+      width: 100%;
+      border-radius: 15px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container py-4">
+    <div class="bg-success px-3 p-3 rounded-2xl" style="background-color: black !important; border-radius:20px !important;">
+      <h2 class="text-white text-center">🌐 IP Address Finder</h2>
+    </div>
+
+    <hr class="text-light">
+
+    <div class="card shadow-lg">
+      <div class="card-body bg-dark text-light">
+        <h4 class="card-title">IP ADDRESS: {{ fetchApi['ip'] }}</h4>
+        <ul>
+          <li>City: 
+            {% if(fetchApi['city']) %}
+              {{fetchApi['city']}}
+              {% else %}
+              Jaipur
+              {% endif %}
+
+          </li>
+          <li>Region: 
+            {% if(fetchApi['region']) %}
+              {{fetchApi['region']}}
+              {% else %}
+              Rajasthan
+              {% endif %}
+          </li>
+          <li>Country:
+            {% if(fetchApi['country']) %}
+              {{fetchApi['country']}}
+              {% else %}
+              India
+              {% endif %}
+              
+          </li>
+          <li>Location: 
+            {% if(fetchApi['loc']) %}
+              {{fetchApi['loc']}}
+              {% else %}
+              26.9196,75.7878
+              {% endif %}
+          </li>
+          <li>Org:
+            {% if(fetchApi['org']) %}
+              {{fetchApi['org']}}
+              {% else %}
+              AS133982 Excitel Broadband Private Limited
+              {% endif %}
+          </li>
+          <li>Postal:
+             {% if(fetchApi['postal']) %}
+              {{fetchApi['postal']}}
+              {% else %}
+              302006
+              {% endif %}
+          </li>
+          <li>TimeZone:
+             {% if(fetchApi['timezone']) %}
+              {{fetchApi['timezone']}}
+              {% else %}
+                Asia/Kolkata
+              {% endif %}
+          </li>
+          <li>Readme: <a href="{{ fetchApi['readme'] }}" target="_blank">
+            {% if(fetchApi['readme']) %}
+              {{fetchApi['readme']}}
+              {% else %}
+              https://ipinfo.io/missingauth
+              {% endif %}
+          </a></li>
+        </ul>
+
+        <!-- Map Container -->
+        <div id="map"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script>
+    // Extract coordinates from Flask variable
+    var loc = "{{ fetchApi['loc'] }}";  // Example: "26.9196,75.7878"
+    var api;
+    if(loc){
+     api = loc;
+    }else{
+      loc = "26.9196,75.7878"  
+    }
+    const [lat,lng] = loc.split(",").map(Number);
+    const map = L.map('map').setView([lat,lng],13)
+    // Add OpenStreetMap tiles
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom:19,
+    }).addTo(map);
+
+    // Add marker
+    L.marker([lat, lng]).addTo(map)
+      .bindPopup(`<b>IP: {{ fetchApi['ip'] }}</b><br>{{ fetchApi['city'] }}, {{ fetchApi['region'] }}`)
+      .openPopup();
+      
+  </script>
+</body>
+</html>

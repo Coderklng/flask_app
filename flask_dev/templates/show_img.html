@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Video Player</title>
+      <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+<body style="background:#111; color:white;">
+
+  <h2>🎬 Videos</h2>
+ <div class="container">
+  <div class="card">
+    <div class="d-flex flex-row">
+       
+  {% for v in path %}
+    <video width="500" height="300" controls autoplay muted loop>
+      <source src="{{ url_for('video', filename=v) }}" type="video/mp4">
+    </video>
+    </div>
+    <hr>
+  {% endfor %}
+  </div>
+ </div>
+</body>
+</html>

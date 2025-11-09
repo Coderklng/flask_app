@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+      <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <div class="container mt-2">
+     <h2>Registeration Form</h2>
+     <form action="/send_photo" method="post" enctype="multipart/form-data">
+       Choose Photo : <input type="file" class="form-control" name="file">
+       <br>
+       choose Video : <input type="file" name="video" class="form-control" >
+       <br><button name="submit">submit</button><br>
+       <br>
+       choose Audio : <input type="file" name="audio" class="form-control" >
+       <br><button name="submit">submit</button><br>
+       <br>
+     </form>
+    {% for n in path %}
+  <li>{{ n[0] }}</li>
+  <video width="500" height="200" controls autoplay loop>
+    <source src="../static/videos/{{ n[0] }}" type="video/mp4">
+  </video>
+{% endfor %}
+
+    </div>
+</body>
+</html>
